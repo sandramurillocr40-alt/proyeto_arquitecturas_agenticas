@@ -1,0 +1,22 @@
+import json
+from datetime import datetime
+from pathlib import Path
+from core.state import PipelineState
+
+class MemoryAgent:
+    def __init__(self, directory="data"):
+        self.dir = Path(directory)
+        self.dir.mkdir(exist_ok=True)
+
+    def run(self, state: PipelineState):
+        filename = self.dir / f"resultado_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+
+        with filename.open("w", encoding="utf-8") as f:
+            json.dump({
+                "query": state.query,
+                "summary": state.summary,
+                "entities": state.ner_entities,
+                "sentiment": state.sentiment
+            }, f, ensure_ascii=False, indent=2)
+
+        return state

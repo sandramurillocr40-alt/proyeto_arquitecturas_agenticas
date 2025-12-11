@@ -1,0 +1,6 @@
+from agents import WebScraperAgent
+from core.state import PipelineState
+
+def run_web_stage(state: PipelineState) -> PipelineState:
+    agent = WebScraperAgent(max_articles=10)
+    return agent.run(state)

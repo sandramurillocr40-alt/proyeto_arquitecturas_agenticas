@@ -1,0 +1,11 @@
+from core.state import PipelineState
+from agents import InputAgent
+
+
+def run_input_stage(query: str, source_url: str | None = None) -> PipelineState:
+    """
+    Etapa 1 del pipeline: entrada de la consulta.
+    """
+    agent = InputAgent()
+    state = agent.run(query=query, source_url=source_url)
+    return state

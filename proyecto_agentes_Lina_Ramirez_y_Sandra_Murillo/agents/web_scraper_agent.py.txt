@@ -1,0 +1,36 @@
+import requests
+from bs4 import BeautifulSoup
+from core.state import PipelineState, Article
+
+class WebScraperAgent:
+    def __init__(self, base_url: str = None, max_articles: int = 10):
+        self.base_url = base_url
+        self.max_articles = max_articles
+
+    def _get_url(self, state: PipelineState) -> str:
+        return state.source_url or self.base_url
+
+    def run(self, state: PipelineState) -> PipelineState:
+        url = self._get_url(state)
+        html = requests.get(url).text
+        soup = BeautifulSoup(html, "html.parser")
+
+        articles = []
+        count = 0
+
+        for tag in soup.find_all(["h2", "h3"]):
+            if count >= self.max_articles:
+                break
+            
+            title = tag.get_text(strip=True)
+            if not title:
+                continue
+
+            link = tag.find("a")
+            article_url = link["href"] if (link and link.has_attr("href")) else url
+
+            articles.append(Article(title=title, url=article_url, text=title))
+            count += 1
+
+        state.articles = articles
+        return state

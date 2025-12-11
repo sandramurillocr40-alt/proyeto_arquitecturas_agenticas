@@ -1,0 +1,6 @@
+from agents import TextAnalyticsAgent
+from core.state import PipelineState
+
+def run_analytics_stage(state: PipelineState) -> PipelineState:
+    agent = TextAnalyticsAgent()
+    return agent.run(state)

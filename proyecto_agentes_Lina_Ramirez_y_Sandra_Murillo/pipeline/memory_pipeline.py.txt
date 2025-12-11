@@ -1,0 +1,6 @@
+from agents import MemoryAgent
+from core.state import PipelineState
+
+def run_memory_stage(state: PipelineState) -> PipelineState:
+    agent = MemoryAgent()
+    return agent.run(state)

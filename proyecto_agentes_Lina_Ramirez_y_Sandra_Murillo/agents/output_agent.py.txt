@@ -1,0 +1,12 @@
+from core.state import PipelineState
+
+class OutputAgent:
+    def run(self, state: PipelineState):
+        print("\n=== REPORTE COMPLETO ===\n")
+        print(f"Consulta: {state.query}")
+        print("\nResumen:\n", state.summary)
+        print("\nEntidades:")
+        for e in state.ner_entities:
+            print(f" - {e['text']} ({e['label']})")
+        print("\nSentimiento:")
+        print(state.sentiment)

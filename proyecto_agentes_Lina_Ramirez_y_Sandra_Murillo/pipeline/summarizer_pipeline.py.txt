@@ -1,0 +1,6 @@
+from agents import SummarizerAgent
+from core.state import PipelineState
+
+def run_summarizer_stage(state: PipelineState) -> PipelineState:
+    agent = SummarizerAgent()
+    return agent.run(state)

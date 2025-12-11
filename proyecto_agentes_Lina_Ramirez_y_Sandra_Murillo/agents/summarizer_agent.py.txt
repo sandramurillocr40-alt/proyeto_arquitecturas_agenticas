@@ -1,0 +1,40 @@
+from core.state import PipelineState
+
+try:
+    import google.generativeai as genai
+except:
+    genai = None
+
+class SummarizerAgent:
+    def __init__(self, model: str = "gemini-1.5-flash"):
+        self.model = model
+
+    def _fallback(self, text: str) -> str:
+        return text[:800] + "..." if len(text) > 800 else text
+
+    def _extract_text(self, state: PipelineState) -> str:
+        return "\n".join(a.text for a in state.articles)
+
+    def run(self, state: PipelineState) -> PipelineState:
+        text = self._extract_text(state)
+
+        summary = None
+        if genai:
+            import os
+            api = os.getenv("GOOGLE_API_KEY")
+            if api:
+                try:
+                    genai.configure(api_key=api)
+                    model = genai.GenerativeModel(self.model)
+                    response = model.generate_content(
+                        f"Resume claramente en español:\n\n{text}"
+                    )
+                    summary = response.text
+                except:
+                    summary = None
+
+        if not summary:
+            summary = self._fallback(text)
+
+        state.summary = summary
+        return state

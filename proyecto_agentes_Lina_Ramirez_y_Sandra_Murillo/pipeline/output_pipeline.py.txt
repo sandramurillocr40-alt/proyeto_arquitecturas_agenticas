@@ -1,0 +1,6 @@
+from agents import OutputAgent
+from core.state import PipelineState
+
+def run_output_stage(state: PipelineState):
+    agent = OutputAgent()
+    return agent.run(state)

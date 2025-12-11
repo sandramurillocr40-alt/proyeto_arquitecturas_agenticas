@@ -1,0 +1,21 @@
+import spacy
+import nltk
+from nltk.sentiment import SentimentIntensityAnalyzer
+from core.state import PipelineState
+
+class TextAnalyticsAgent:
+    def __init__(self, model="es_core_news_md"):
+        self.nlp = spacy.load(model)
+        self.sia = SentimentIntensityAnalyzer()
+
+    def run(self, state: PipelineState) -> PipelineState:
+        doc = self.nlp(state.summary)
+
+        state.ner_entities = [
+            {"text": ent.text, "label": ent.label_}
+            for ent in doc.ents
+        ]
+
+        state.sentiment = self.sia.polarity_scores(state.summary)
+
+        return state
